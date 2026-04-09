@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piano Moreno & Donatella</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+[data-theme="light"]{
+  --bg:#0d1117;--surface:#161b22;--surface2:#1c2230;--surface3:#212836;
+  --border:#2a3244;--text:#e2e8f0;--text-muted:#7c8fa8;--text-dim:#4a5568;
+  --hbg:linear-gradient(135deg,#0d1117 0%,#161b40 50%,#0d1117 100%);
+  --meal-col:#161f16;--meal-pran:#161620;--meal-spun:#1e1920;
+  --meal-cena:#201610;--meal-cenae:#1f1a08;--meal-sera:#1a1a10;
+  --shake-bg:#1a1a10;--shake-br:#eab30833;--split-bg:#212836;
+  --allergia-bg:#1f1010;--allergia-color:#fca5a5;
+  --alertg-bg:#1a1700;--alertg-color:#fef08a;
+}
+[data-theme="light"]{
+  --bg:#f0f2f5;--surface:#fff;--surface2:#f8f9fb;--surface3:#eef0f4;
+  --border:#d1d9e6;--text:#1a2235;--text-muted:#5a6a85;--text-dim:#9aa5b8;
+  --hbg:linear-gradient(135deg,#1a2a4a 0%,#1e3a6a 50%,#1a2a4a 100%);
+  --meal-col:#f0faf2;--meal-pran:#f0f4ff;--meal-spun:#f6f0ff;
+  --meal-cena:#fff5ee;--meal-cenae:#fffbea;--meal-sera:#fffde8;
+  --shake-bg:#fffde8;--shake-br:#eab30855;--split-bg:#eef0f4;
+  --allergia-bg:#fff0f0;--allergia-color:#c0392b;
+  --alertg-bg:#fffde8;--alertg-color:#92690a;
+}
+:root{
+  --accent:#3b82f6;--accent2:#60a5fa;
+  --green:#22c55e;--green-dim:#16a34a18;
+  --orange:#f97316;--purple:#a78bfa;--purple-dim:#7c3aed18;
+  --gold:#eab308;--red:#ef4444;--pink:#f472b6;
+  --blue-dim:#3b82f618;--radius:14px;--radius-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;min-height:100vh;padding-bottom:40px;transition:background .3s,color .3s;}
+.header{background:var(--hbg);border-bottom:1px solid var(--border);padding:24px 20px 20px;text-align:center;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:400px;height:200px;background:radial-gradient(ellipse,#3b82f630 0%,transparent 70%);pointer-events:none;}
+.header-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);font-weight:500;margin-bottom:6px;}
+.header h1{font-family:'DM Serif Display',serif;font-size:clamp(20px,5vw,30px);color:#fff;line-height:1.15;margin-bottom:6px;}
+.header-sub{font-size:13px;color:#a0b0cc;font-weight:300;}
+.header-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:4px 12px;font-size:12px;color:#c0d0e0;}
+.badge.green{border-color:#22c55e44;color:var(--green);}
+.badge.blue{border-color:#3b82f644;color:var(--accent2);}
+.badge.gold{border-color:#eab30844;color:var(--gold);}
+.badge.pink{border-color:#f472b644;color:var(--pink);}
+.theme-toggle{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;padding:5px 12px;transition:all .2s;}
+.theme-toggle:hover{background:rgba(255,255,255,.2);}
+.tabs{display:flex;gap:4px;padding:14px 16px 0;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;background:var(--surface);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab-btn{flex-shrink:0;background:none;border:none;border-bottom:2px solid transparent;color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:.5px;padding:10px 14px 12px;transition:all .2s;white-space:nowrap;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--accent2);border-bottom-color:var(--accent);}
+.container{max-width:960px;margin:0 auto;padding:20px 16px;}
+.tab-panel{display:none;}.tab-panel.active{display:block;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.section-title span{color:var(--accent2);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;}
+.card-title{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;font-weight:500;}
+.divider{height:1px;background:var(--border);margin:20px 0;}
+.person-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;}
+.person-btn{background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius);padding:14px 10px;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:center;transition:all .2s;}
+.person-btn:hover{border-color:var(--accent);}
+.person-btn.active-m{border-color:var(--accent);background:var(--blue-dim);}
+.person-btn.active-d{border-color:var(--pink);background:#f472b610;}
+.person-btn.active-e{border-color:var(--gold);background:#eab30810;}
+.person-icon{font-size:22px;margin-bottom:4px;}
+.person-name{font-size:13px;font-weight:600;color:var(--text);}
+.person-sub{font-size:10px;color:var(--text-muted);margin-top:2px;}
+.plan-selector{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.plan-btn{flex:1;min-width:110px;background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius);padding:12px 10px;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:center;transition:all .2s;}
+.plan-btn:hover{border-color:var(--accent);}
+.plan-btn.active{border-color:var(--accent);background:var(--blue-dim);}
+.plan-btn.active.yoga{border-color:var(--purple);background:var(--purple-dim);}
+.plan-btn.active.run{border-color:var(--green);background:var(--green-dim);}
+.plan-code{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text);}
+.plan-btn.active .plan-code{color:var(--accent2);}
+.plan-btn.active.yoga .plan-code{color:var(--purple);}
+.plan-btn.active.run .plan-code{color:var(--green);}
+.plan-label{font-size:11px;color:var(--text-muted);}
+.week-section{margin-bottom:20px;}
+.week-person-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:6px;padding-left:2px;}
+.week-person-label.m{color:var(--accent2);}
+.week-person-label.d{color:var(--pink);}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px;}
+@media(max-width:600px){.week-grid{grid-template-columns:repeat(4,1fr);}}
+.day-pill{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 4px;text-align:center;}
+.day-pill.run{border-color:#22c55e44;background:var(--green-dim);}
+.day-pill.yoga{border-color:#a78bfa44;background:var(--purple-dim);}
+.day-pill.rest{border-color:#4a556844;}
+.day-pill.noslot{opacity:.4;}
+.day-name{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);}
+.day-icon{font-size:16px;margin:3px 0;}
+.day-type{font-size:9px;color:var(--text-dim);}
+.day-pill.run .day-type{color:var(--green);}
+.day-pill.yoga .day-type{color:var(--purple);}
+.day-time{font-size:9px;color:var(--text-dim);margin-top:1px;}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+@media(max-width:500px){.phases{grid-template-columns:1fr;}}
+.phase-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+.phase-card.f1{border-top:3px solid var(--green);}
+.phase-card.f2{border-top:3px solid var(--accent);}
+.phase-card.f3{border-top:3px solid var(--orange);}
+.phase-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;font-weight:600;}
+.f1 .phase-label{color:var(--green);}.f2 .phase-label{color:var(--accent2);}.f3 .phase-label{color:var(--orange);}
+.phase-weeks{font-size:18px;font-family:'DM Serif Display',serif;color:var(--text);}
+.phase-desc{font-size:12px;color:var(--text-muted);margin-top:5px;line-height:1.5;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+@media(max-width:500px){.stats-row{grid-template-columns:repeat(2,1fr);}}
+.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 10px;text-align:center;}
+.stat-val{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);}
+.stat-unit{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.diet-day-selector{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none;}
+.diet-day-selector::-webkit-scrollbar{display:none;}
+.diet-day-btn{flex-shrink:0;background:var(--surface2);border:1px solid var(--border);border-radius:20px;color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;transition:all .2s;white-space:nowrap;}
+.diet-day-btn:hover{color:var(--text);border-color:var(--accent);}
+.diet-day-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.meal-day-header{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;}
+.meal-day-title{font-family:'DM Serif Display',serif;font-size:17px;}
+.meal-day-sub{font-size:12px;color:var(--text-muted);}
+.meal-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+@media(max-width:600px){.meal-cols{grid-template-columns:1fr;}}
+.meal-full{margin-bottom:10px;}
+.meal-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.meal-header{padding:10px 14px;display:flex;align-items:center;gap:8px;}
+.meal-header.col{background:var(--meal-col);border-bottom:1px solid #22c55e22;}
+.meal-header.pran{background:var(--meal-pran);border-bottom:1px solid #3b82f622;}
+.meal-header.spun{background:var(--meal-spun);border-bottom:1px solid #a78bfa22;}
+.meal-header.cena{background:var(--meal-cena);border-bottom:1px solid #f9731622;}
+.meal-header.cenae{background:var(--meal-cenae);border-bottom:1px solid #eab30833;}
+.meal-header.sera{background:var(--meal-sera);border-bottom:1px solid #eab30822;}
+.meal-emoji{font-size:16px;}
+.meal-title{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+.meal-header.col .meal-title{color:var(--green);}
+.meal-header.pran .meal-title{color:var(--accent2);}
+.meal-header.spun .meal-title{color:var(--purple);}
+.meal-header.cena .meal-title{color:var(--orange);}
+.meal-header.cenae .meal-title{color:var(--gold);}
+.meal-header.sera .meal-title{color:var(--gold);}
+.meal-kcal{margin-left:auto;font-size:11px;color:var(--text-dim);font-weight:500;}
+.meal-items{padding:6px 14px;}
+.meal-item{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--border);gap:8px;}
+.meal-item:last-child{border-bottom:none;}
+.item-name{font-size:13px;color:var(--text);flex:1;}
+.item-qty{font-size:12px;color:var(--text-muted);white-space:nowrap;font-weight:500;}
+.split-header{display:flex;padding:5px 14px;background:var(--split-bg);border-bottom:1px solid var(--border);}
+.split-tag{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+.split-tag.m{color:var(--accent2);}
+.split-tag.d{color:var(--pink);}
+.meal-item-split{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--border);gap:6px;}
+.meal-item-split:last-child{border-bottom:none;}
+.qty-m{font-size:12px;color:var(--accent2);font-weight:500;white-space:nowrap;min-width:55px;text-align:right;}
+.qty-d{font-size:12px;color:var(--pink);font-weight:500;white-space:nowrap;min-width:45px;text-align:right;}
+.bev-selector{display:flex;gap:6px;padding:7px 14px;background:var(--surface3);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.bev-btn{background:none;border:1px solid var(--border);border-radius:12px;color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:11px;padding:4px 10px;transition:all .2s;}
+.bev-btn:hover{color:var(--text);}
+.bev-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.shake-note{background:var(--shake-bg);border:1px solid var(--shake-br);border-radius:var(--radius-sm);padding:9px 14px;margin:7px 14px;font-size:12px;color:var(--text-muted);line-height:1.6;}
+.shake-note strong{color:var(--gold);}
+.macro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;}
+@media(max-width:500px){.macro-grid{grid-template-columns:repeat(2,1fr);}}
+.macro-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;}
+.macro-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px;}
+.macro-val{font-family:'DM Serif Display',serif;font-size:24px;color:var(--text);}
+.macro-sub{font-size:11px;color:var(--text-dim);margin-top:2px;}
+.macro-box.kcal{border-color:#eab30844;}.macro-box.kcal .macro-val{color:var(--gold);}
+.macro-box.prot{border-color:#22c55e44;}.macro-box.prot .macro-val{color:var(--green);}
+.macro-box.carb{border-color:#3b82f644;}.macro-box.carb .macro-val{color:var(--accent2);}
+.macro-box.fat{border-color:#f9731644;}.macro-box.fat .macro-val{color:var(--orange);}
+.jolly-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+@media(max-width:460px){.jolly-grid{grid-template-columns:1fr;}}
+.jolly-item{background:var(--surface2);border:1px solid #a78bfa33;border-radius:var(--radius-sm);padding:12px 14px;font-size:13px;color:var(--text-muted);}
+.jolly-item strong{color:var(--purple);display:block;font-size:11px;letter-spacing:1px;margin-bottom:4px;text-transform:uppercase;}
+.integ-time{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--pink);font-weight:600;margin:16px 0 8px;}
+.integ-item{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.integ-item:last-child{border-bottom:none;}
+.integ-name{color:var(--text);}
+.integ-dose{color:var(--text-muted);font-weight:500;}
+.allergia{background:var(--allergia-bg);border:1px solid #ef444444;border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:12px;font-size:13px;color:var(--allergia-color);display:flex;gap:8px;align-items:flex-start;}
+.alert-gold{background:var(--alertg-bg);border:1px solid #eab30844;border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:12px;font-size:13px;color:var(--alertg-color);display:flex;gap:8px;align-items:flex-start;}
+.note-list{list-style:none;}
+.note-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-muted);line-height:1.6;}
+.note-item:last-child{border-bottom:none;}
+.note-dot{color:var(--accent2);flex-shrink:0;margin-top:2px;}
+.note-warn{color:var(--red);}
+.cr-tag{display:inline-block;background:#16344a;border:1px solid #3b82f644;border-radius:8px;color:var(--accent2);font-size:10px;padding:2px 7px;margin-left:4px;vertical-align:middle;font-weight:600;}
+.kb-day-selector{display:flex;gap:8px;margin-bottom:20px;}
+.kb-day-btn{flex:1;background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius);padding:12px 8px;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:center;transition:all .2s;}
+.kb-day-btn:hover{border-color:var(--pink);}
+.kb-day-btn.active{border-color:var(--pink);background:#f472b610;}
+.kb-day-code{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text);}
+.kb-day-btn.active .kb-day-code{color:var(--pink);}
+.kb-day-label{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.kb-section-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--pink);font-weight:600;margin:0 0 10px;padding-left:2px;}
+.kb-exercise{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;transition:border-color .2s,opacity .2s;}
+.kb-exercise.done{border-color:#22c55e66;opacity:.65;}
+.kb-ex-header{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;}
+.kb-checkbox{width:22px;height:22px;border:2px solid var(--border);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;background:var(--surface);}
+.kb-exercise.done .kb-checkbox{background:var(--green);border-color:var(--green);}
+.kb-check-icon{color:#fff;font-size:13px;font-weight:700;display:none;}
+.kb-exercise.done .kb-check-icon{display:block;}
+.kb-ex-name{font-size:14px;font-weight:600;color:var(--text);flex:1;}
+.kb-ex-sets{font-size:12px;color:var(--text-muted);white-space:nowrap;}
+.kb-ex-body{padding:0 14px 12px;border-top:1px solid var(--border);}
+.kb-ex-desc{font-size:13px;color:var(--text-muted);line-height:1.6;margin-top:10px;}
+.kb-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.kb-tag{font-size:11px;padding:3px 9px;border-radius:10px;font-weight:500;}
+.kb-tag.senti{background:#22c55e18;color:var(--green);border:1px solid #22c55e33;}
+.kb-tag.evita{background:#ef444418;color:#f87171;border:1px solid #ef444433;}
+.kb-tag.nota{background:#eab30818;color:var(--gold);border:1px solid #eab30833;}
+.kb-reset{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 14px;margin-bottom:16px;transition:all .2s;}
+.kb-reset:hover{color:var(--text);border-color:var(--pink);}
+.kb-rule{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-muted);}
+.kb-rule:last-child{border-bottom:none;}
+.kb-rule-icon{color:var(--pink);flex-shrink:0;}
+
+.settings-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:0;margin-bottom:16px;overflow:hidden;}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);gap:12px;}
+.settings-row:last-child{border-bottom:none;}
+.settings-label{font-size:13px;color:var(--text);font-weight:500;}
+.settings-sub{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.settings-input{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;padding:6px 10px;text-align:center;width:90px;}
+.settings-input:focus{outline:none;border-color:var(--accent);}
+.toggle{position:relative;width:44px;height:24px;cursor:pointer;flex-shrink:0;}
+.toggle input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;top:0;left:0;right:0;bottom:0;background:var(--border);border-radius:24px;transition:.3s;}
+.toggle-slider:before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;}
+.toggle input:checked + .toggle-slider{background:var(--green);}
+.toggle input:checked + .toggle-slider:before{transform:translateX(20px);}
+.time-input{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:6px 8px;width:90px;}
+.time-input:focus{outline:none;border-color:var(--accent);}
+.obj-selector{display:flex;gap:6px;flex-wrap:wrap;}
+.obj-btn{background:none;border:1px solid var(--border);border-radius:10px;color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:11px;padding:4px 10px;transition:all .2s;}
+.obj-btn.active.cut{background:#ef4444;border-color:#ef4444;color:#fff;}
+.obj-btn.active.mant{background:#3b82f6;border-color:#3b82f6;color:#fff;}
+.obj-btn.active.bulk{background:#22c55e;border-color:#22c55e;color:#fff;}
+
+
+.editable{cursor:pointer;border-radius:3px;padding:1px 4px;transition:background .15s;}
+.editable:hover{background:#3b82f618;outline:1px dashed #3b82f644;}
+.editable-qty{cursor:pointer;border-radius:3px;padding:1px 4px;transition:background .15s;}
+.editable-qty:hover{background:#eab30818;outline:1px dashed #eab30844;}
+.edit-input{background:var(--surface);border:1.5px solid var(--accent);border-radius:5px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:3px 8px;outline:none;width:140px;}
+.edit-input-qty{background:var(--surface);border:1.5px solid var(--gold);border-radius:5px;color:var(--text-muted);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:3px 6px;outline:none;width:70px;text-align:right;}
+.edit-bar{display:flex;align-items:center;gap:8px;padding:8px 0;margin-bottom:12px;flex-wrap:wrap;}
+.btn-em{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;padding:5px 12px;transition:all .2s;}
+.btn-em:hover{color:var(--text);border-color:var(--accent);}
+.btn-em.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-rst{background:none;border:1px solid #ef444433;border-radius:var(--radius-sm);color:#f87171;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;padding:5px 12px;transition:all .2s;}
+.btn-rst:hover{background:#ef444415;}
+.em-hint{font-size:11px;color:var(--accent2);display:none;}
+.em-hint.on{display:inline;}
+
+.footer{text-align:center;padding:20px;font-size:11px;color:var(--text-dim);letter-spacing:1px;}
+.tab-panel.active .card,.tab-panel.active .meal-card,.tab-panel.active .phase-card{animation:fadeUp .25s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div class="header">
+  <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">&#127769; Tema Scuro</button>
+  <div class="header-label">Moreno Michelon &middot; 2026</div>
+  <h1>Piano Allenamento<br>&amp; Alimentazione</h1>
+  <div class="header-sub">Moreno &amp; Donatella &mdash; base vegana</div>
+  <div class="header-badges">
+    <span class="badge blue">Moreno ~1.800 kcal</span>
+    <span class="badge pink">Donatella ~1.400 kcal</span>
+    <span class="badge green">&#127939; Corsa / &#129340; Yoga</span>
+    <span class="badge gold">Creatina 3g/die</span>
+  </div>
+</div>
+<div class="tabs">
+  <button class="tab-btn active" id="tbtn-allenamento" onclick="switchTab('allenamento')">Allenamento</button>
+  <button class="tab-btn" id="tbtn-dieta" onclick="switchTab('dieta')">Dieta settimanale</button>
+  <button class="tab-btn" id="tbtn-beverone" onclick="switchTab('beverone')">Beverone &amp; Shake</button>
+  <button class="tab-btn" id="tbtn-kettlebell" onclick="switchTab('kettlebell')">Kettlebell &#9792;</button>
+  <button class="tab-btn" id="tbtn-integratori" onclick="switchTab('integratori')">Integratori &#9792;</button>
+  <button class="tab-btn" id="tbtn-note" onclick="switchTab('note')">Note &amp; Regole</button>
+</div>
+
+<div id="tab-settings" class="tab-panel">
+<div class="container">
+  <div class="section-title"><span>&#128104;</span> Moreno</div>
+  <div class="settings-card">
+    <div class="settings-row">
+      <div><div class="settings-label">Calorie giornaliere</div><div class="settings-sub">Base: 1.800 kcal</div></div>
+      <input class="settings-input" type="number" id="m-kcal" value="1800" min="1000" max="4000" step="50" onchange="updateProfile()">
+    </div>
+    <div class="settings-row">
+      <div><div class="settings-label">Obiettivo</div></div>
+      <div class="obj-selector">
+        <button class="obj-btn active cut" id="m-obj-cut" onclick="setObj('m','cut')">Dimagrimento</button>
+        <button class="obj-btn mant" id="m-obj-mant" onclick="setObj('m','mant')">Mantenimento</button>
+        <button class="obj-btn bulk" id="m-obj-bulk" onclick="setObj('m','bulk')">Massa</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><div class="settings-label">Inizio allenamento</div></div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <input class="time-input" type="time" id="m-time" value="06:00" onchange="updateTimes()">
+        <span style="font-size:12px;color:var(--text-muted);" id="m-time-end">06:30</span>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><div class="settings-label">Kettlebell attivo</div><div class="settings-sub">L / M / V</div></div>
+      <label class="toggle"><input type="checkbox" id="m-kb" onchange="updateProfile()"><span class="toggle-slider"></span></label>
+    </div>
+  </div>
+
+  <div class="section-title"><span>&#128105;</span> Donatella</div>
+  <div class="settings-card">
+    <div class="settings-row">
+      <div><div class="settings-label">Calorie giornaliere</div><div class="settings-sub">Base: 1.400 kcal</div></div>
+      <input class="settings-input" type="number" id="d-kcal" value="1400" min="1000" max="4000" step="50" onchange="updateProfile()">
+    </div>
+    <div class="settings-row">
+      <div><div class="settings-label">Obiettivo</div></div>
+      <div class="obj-selector">
+        <button class="obj-btn active cut" id="d-obj-cut" onclick="setObj('d','cut')">Dimagrimento</button>
+        <button class="obj-btn mant" id="d-obj-mant" onclick="setObj('d','mant')">Mantenimento</button>
+        <button class="obj-btn bulk" id="d-obj-bulk" onclick="setObj('d','bulk')">Massa</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><div class="settings-label">Inizio allenamento mattina</div></div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <input class="time-input" type="time" id="d-time-am" value="06:00" onchange="updateTimes()">
+        <span style="font-size:12px;color:var(--text-muted);" id="d-time-am-end">06:30</span>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><div class="settings-label">Inizio Kettlebell pomeriggio</div></div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <input class="time-input" type="time" id="d-time-pm" value="14:00" onchange="updateTimes()">
+        <span style="font-size:12px;color:var(--text-muted);" id="d-time-pm-end">14:30</span>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><div class="settings-label">Kettlebell attivo</div><div class="settings-sub">Piano A/B: L/M/V &bull; Piano C: L/V</div></div>
+      <label class="toggle"><input type="checkbox" id="d-kb" checked onchange="updateProfile()"><span class="toggle-slider"></span></label>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#22c55e33;">
+    <div class="card-title" style="color:var(--green);">Riepilogo attivo</div>
+    <div id="cfg-summary" style="font-size:13px;color:var(--text-muted);line-height:2;"></div>
+  </div>
+</div>
+</div>
+
+<div id="tab-allenamento" class="tab-panel active">
+<div class="container">
+  <div class="section-title"><span>01</span> Scegli il Piano</div>
+  <div class="plan-selector">
+    <div class="plan-btn yoga active" id="plan-A" onclick="selectPlan('A')"><div class="plan-code">A</div><div class="plan-label">Solo Yoga &middot; 5 gg</div></div>
+    <div class="plan-btn" id="plan-B" onclick="selectPlan('B')"><div class="plan-code">B</div><div class="plan-label">Yoga L-M-V / Corsa M-G</div></div>
+    <div class="plan-btn" id="plan-C" onclick="selectPlan('C')"><div class="plan-code">C</div><div class="plan-label">Corsa L-M-V / Yoga M-G</div></div>
+  </div>
+  <div id="week-display"></div>
+  <div class="card" style="margin-top:4px;">
+    <div class="card-title">Orari sessioni</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">6:00</div><div class="stat-unit">Moreno &mdash; inizio</div></div>
+      <div class="stat-box"><div class="stat-val">6:30</div><div class="stat-unit">Moreno &mdash; fine</div></div>
+      <div class="stat-box"><div class="stat-val">14:00</div><div class="stat-unit">Donatella &mdash; inizio</div></div>
+      <div class="stat-box"><div class="stat-val">14:30</div><div class="stat-unit">Donatella &mdash; fine</div></div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--text-dim);padding:4px 2px;margin-top:8px;">* Sabato: yoga facoltativo. Domenica: riposo attivo. Larry: passeggiata ore 19:00 (20 min).</p>
+  <div class="section-title" style="margin-top:24px;"><span>02</span> Progressione Run/Walk &mdash; Moreno</div>
+  <div class="phases">
+    <div class="phase-card f1"><div class="phase-label">Fase 1 &mdash; Avvio</div><div class="phase-weeks">Sett. 1&ndash;3</div><div class="phase-desc">1' corsa + 2' camminata x 25 min. +5 defaticamento.</div></div>
+    <div class="phase-card f2"><div class="phase-label">Fase 2 &mdash; Sviluppo</div><div class="phase-weeks">Sett. 4&ndash;6</div><div class="phase-desc">2' corsa + 1' camminata x 25 min. +5 defaticamento.</div></div>
+    <div class="phase-card f3"><div class="phase-label">Fase 3 &mdash; Consolidamento</div><div class="phase-weeks">Sett. 7+</div><div class="phase-desc">Corsa continua 30 min a ritmo conversazionale.</div></div>
+  </div>
+</div>
+</div>
+
+<div id="tab-dieta" class="tab-panel">
+<div class="container">
+  <div class="person-selector">
+    <div class="person-btn active-m" id="person-m" onclick="selectPerson('m')"><div class="person-icon">&#128104;</div><div class="person-name">Moreno</div><div class="person-sub">~1.800 kcal</div></div>
+    <div class="person-btn" id="person-d" onclick="selectPerson('d')"><div class="person-icon">&#128105;</div><div class="person-name">Donatella</div><div class="person-sub">~1.400 kcal</div></div>
+    <div class="person-btn" id="person-e" onclick="selectPerson('e')"><div class="person-icon">&#128107;</div><div class="person-name">Entrambi</div><div class="person-sub">cena sommata</div></div>
+  </div>
+  <div id="allergia-banner"></div>
+  <div class="edit-bar"><button class="btn-em" id="btn-em" onclick="toggleEM()">&#9999;&#65039; Modifica</button> <span class="em-hint" id="em-hint">Tocca nome o quantit&agrave; per modificare &bull; Invio per confermare</span> <button class="btn-rst" onclick="resetDayEdit()">&#8635; Giorno</button> <button class="btn-rst" onclick="resetAllEdit()">&#8635; Tutto</button></div>
+  <div class="diet-day-selector">
+    <button class="diet-day-btn active" id="day-0" onclick="switchDay(0)">Luned&#236;</button>
+    <button class="diet-day-btn" id="day-1" onclick="switchDay(1)">Marted&#236;</button>
+    <button class="diet-day-btn" id="day-2" onclick="switchDay(2)">Mercoled&#236;</button>
+    <button class="diet-day-btn" id="day-3" onclick="switchDay(3)">Gioved&#236;</button>
+    <button class="diet-day-btn" id="day-4" onclick="switchDay(4)">Venerd&#236;</button>
+    <button class="diet-day-btn" id="day-5" onclick="switchDay(5)">Sabato</button>
+    <button class="diet-day-btn" id="day-6" onclick="switchDay(6)">Domenica</button>
+  </div>
+  <div id="diet-content"></div>
+  <div id="macro-display"></div>
+</div>
+</div>
+
+<div id="tab-beverone" class="tab-panel">
+<div class="container">
+  <div class="section-title"><span>&#128104;</span> Moreno &mdash; Beverone</div>
+  <div class="card"><div class="card-title">Standard <span style="color:var(--green);font-size:11px;">DEFAULT</span></div><div class="meal-items" style="padding:0;"><div class="meal-item"><span class="item-name">Proteine veg</span><span class="item-qty">30g</span></div><div class="meal-item"><span class="item-name">Creatina <span class="cr-tag">&#128138;</span></span><span class="item-qty">3g</span></div><div class="meal-item"><span class="item-name">Latte d'avena</span><span class="item-qty">250ml</span></div><div class="meal-item"><span class="item-name">Banana piccola</span><span class="item-qty">1</span></div></div></div>
+  <div class="card"><div class="card-title">Alternativa</div><div class="meal-items" style="padding:0;"><div class="meal-item"><span class="item-name">Proteine veg</span><span class="item-qty">30g</span></div><div class="meal-item"><span class="item-name">Creatina <span class="cr-tag">&#128138;</span></span><span class="item-qty">3g</span></div><div class="meal-item"><span class="item-name">Latte d'avena</span><span class="item-qty">250ml</span></div><div class="meal-item"><span class="item-name">Yogurt di soia piccolo</span><span class="item-qty">1</span></div></div></div>
+  <div class="card"><div class="card-title">Saziante <span style="color:var(--gold);font-size:11px;">SE HAI FAME</span></div><div class="meal-items" style="padding:0;"><div class="meal-item"><span class="item-name">Proteine veg</span><span class="item-qty">30g</span></div><div class="meal-item"><span class="item-name">Creatina <span class="cr-tag">&#128138;</span></span><span class="item-qty">3g</span></div><div class="meal-item"><span class="item-name">Latte d'avena</span><span class="item-qty">250ml</span></div><div class="meal-item"><span class="item-name">Yogurt di soia piccolo</span><span class="item-qty">1</span></div><div class="meal-item"><span class="item-name">Mandorle/semi (alt. yogurt)</span><span class="item-qty">10g</span></div></div></div>
+  <div class="card" style="border-color:#eab30833;"><div class="card-title" style="color:var(--gold);">Shake Serale</div><div class="meal-items" style="padding:0;"><div class="meal-item"><span class="item-name">Sotto 95g proteine / cena debole</span><span class="item-qty" style="color:var(--gold);">15&ndash;20g</span></div><div class="meal-item"><span class="item-name">Rimasto chiaramente basso</span><span class="item-qty" style="color:var(--gold);">20&ndash;25g</span></div></div></div>
+  <div class="divider"></div>
+  <div class="section-title"><span>&#128105;</span> Donatella &mdash; Beverone</div>
+  <div class="card"><div class="card-title">Base <span style="color:var(--green);font-size:11px;">DEFAULT</span></div><div class="meal-items" style="padding:0;"><div class="meal-item"><span class="item-name">Proteine veg</span><span class="item-qty">30g</span></div><div class="meal-item"><span class="item-name">Creatina <span class="cr-tag">&#128138;</span></span><span class="item-qty">3g</span></div><div class="meal-item"><span class="item-name">Latte d'avena o acqua</span><span class="item-qty">a piacere</span></div><div class="meal-item"><span class="item-name">1 frutto piccolo o mandorle/semi</span><span class="item-qty">&mdash;/10g</span></div></div></div>
+  <div class="card"><div class="card-title">Saziante</div><div class="meal-items" style="padding:0;"><div class="meal-item"><span class="item-name">Proteine veg</span><span class="item-qty">30g</span></div><div class="meal-item"><span class="item-name">Creatina <span class="cr-tag">&#128138;</span></span><span class="item-qty">3g</span></div><div class="meal-item"><span class="item-name">Latte d'avena</span><span class="item-qty">a piacere</span></div><div class="meal-item"><span class="item-name">Yogurt di soia piccolo o banana piccola</span><span class="item-qty">1</span></div></div></div>
+  <div class="card" style="border-color:#eab30833;"><div class="card-title" style="color:var(--gold);">Shake Serale</div><div class="meal-items" style="padding:0;"><div class="meal-item"><span class="item-name">Sotto 90g proteine / cena debole</span><span class="item-qty" style="color:var(--gold);">15&ndash;20g</span></div><div class="meal-item"><span class="item-name">Rimasta chiaramente bassa</span><span class="item-qty" style="color:var(--gold);">20&ndash;25g</span></div></div></div>
+  <div class="divider"></div>
+  <div class="section-title"><span>&#127183;</span> Spuntini Jolly</div>
+  <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">Usarne uno se salta qualcosa o se la fame sale:</p>
+  <div class="jolly-grid">
+    <div class="jolly-item"><strong>Opzione 1</strong>Yogurt di soia 150&ndash;200g</div>
+    <div class="jolly-item"><strong>Opzione 2</strong>Edamame 100&ndash;120g</div>
+    <div class="jolly-item"><strong>Opzione 3</strong>15g mandorle + 1 frutto</div>
+    <div class="jolly-item"><strong>Opzione 4</strong>Mezzo shake 15&ndash;20g</div>
+    <div class="jolly-item"><strong>Opzione 5</strong>Hummus 40g + crudités</div>
+  </div>
+</div>
+</div>
+
+<div id="tab-kettlebell" class="tab-panel">
+<div class="container">
+  <div class="section-title"><span>&#127947;</span> Kettlebell &mdash; Donatella</div>
+  <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">20&ndash;25 min &middot; Recupero 45&ndash;60 sec &middot; Luned&#236; / Mercoled&#236; / Venerd&#236; &middot; 14:00&ndash;14:30<br>Rotazione: A &rarr; B &rarr; C &rarr; A &rarr; B &rarr; C&hellip;</p>
+  <div class="kb-day-selector">
+    <div class="kb-day-btn active" id="kb-A" onclick="selectKbDay('A')"><div class="kb-day-code">A</div><div class="kb-day-label">Glutei + Schiena + Braccia</div></div>
+    <div class="kb-day-btn" id="kb-B" onclick="selectKbDay('B')"><div class="kb-day-code">B</div><div class="kb-day-label">Catena posteriore + Core</div></div>
+    <div class="kb-day-btn" id="kb-C" onclick="selectKbDay('C')"><div class="kb-day-code">C</div><div class="kb-day-label">Corpo intero</div></div>
+  </div>
+  <button class="kb-reset" onclick="resetChecks()">&#8635; Reset checklist</button>
+  <div id="kb-content"></div>
+  <div class="card" style="margin-top:8px;">
+    <div class="card-title">Regole semplici</div>
+    <div class="kb-rule"><span class="kb-rule-icon">&rarr;</span>Tecnica prima del peso</div>
+    <div class="kb-rule"><span class="kb-rule-icon">&rarr;</span>Se sei stanca fai 2 serie invece di 3</div>
+    <div class="kb-rule"><span class="kb-rule-icon">&rarr;</span>Respira sempre</div>
+    <div class="kb-rule"><span class="kb-rule-icon">&rarr;</span>Devi sentire lavoro muscolare, non dolore articolare</div>
+    <div class="kb-rule"><span class="kb-rule-icon" style="color:var(--red);">!</span>Se un esercizio d&agrave; dolore vero, fermati</div>
+  </div>
+</div>
+</div>
+
+<div id="tab-integratori" class="tab-panel">
+<div class="container">
+  <div class="section-title"><span>&#128138;</span> Integratori &mdash; Donatella</div>
+  <div class="card" style="border-color:#f472b433;">
+    <div class="integ-time">&#9728;&#65039; Mattina</div>
+    <div class="integ-item"><span class="integ-name">Rhodiola</span><span class="integ-dose">200&ndash;400 mg</span></div>
+    <div class="integ-item"><span class="integ-name">Vitamina D3</span><span class="integ-dose">2.000 UI</span></div>
+    <div class="integ-item"><span class="integ-name">Vitamina K2</span><span class="integ-dose">90&ndash;120 mcg</span></div>
+    <div class="integ-item"><span class="integ-name">Vitamina B12</span><span class="integ-dose">1.000 mcg</span></div>
+    <div class="integ-item"><span class="integ-name">Vitamina C</span><span class="integ-dose">200&ndash;500 mg</span></div>
+    <div class="integ-time">&#127964; Pranzo</div>
+    <div class="integ-item"><span class="integ-name">Creatina</span><span class="integ-dose">3 g (nel beverone)</span></div>
+    <div class="integ-item"><span class="integ-name">Proteine veg</span><span class="integ-dose">30 g (nel beverone)</span></div>
+    <div class="integ-time">&#127829; Prima di Cena</div>
+    <div class="integ-item"><span class="integ-name">Berberina</span><span class="integ-dose">500 mg &mdash; solo giorni con beverone</span></div>
+    <div class="integ-time">&#127769; Cena</div>
+    <div class="integ-item"><span class="integ-name">Omega-3</span><span class="integ-dose">1.000&ndash;1.500 mg EPA+DHA &mdash; sempre</span></div>
+    <div class="integ-item"><span class="integ-name">Integratore menopausa</span><span class="integ-dose">dose da etichetta</span></div>
+    <div class="integ-time">&#128564; Prima di dormire</div>
+    <div class="integ-item"><span class="integ-name">Magnesio</span><span class="integ-dose">200&ndash;400 mg</span></div>
+    <div class="integ-item"><span class="integ-name">Melatonina</span><span class="integ-dose">1 mg</span></div>
+    <div class="integ-item"><span class="integ-name">Glicina</span><span class="integ-dose">3 g</span></div>
+  </div>
+</div>
+</div>
+
+<div id="tab-note" class="tab-panel">
+<div class="container">
+  <div class="section-title"><span>&#9888;&#65039;</span> Allergie</div>
+  <div class="card" style="border-color:#ef444444;"><ul class="note-list"><li class="note-item"><span class="note-dot note-warn">!</span>Moreno: allergia fragole &mdash; sostituire sempre con frutti di bosco o altri frutti rossi</li><li class="note-item"><span class="note-dot note-warn">!</span>Domenica (Entrambi): colazione Donatella contiene fragole &mdash; non assaggiare durante la preparazione</li></ul></div>
+  <div class="section-title"><span>&#128203;</span> Preparazione</div>
+  <div class="card"><ul class="note-list"><li class="note-item"><span class="note-dot">&rarr;</span>Il beverone si prepara la sera prima e si conserva in frigo</li><li class="note-item"><span class="note-dot">&rarr;</span>Proteine: Nutri+ Vegan 3K &mdash; soia+pisello+girasole, profilo aminoacidico completo</li><li class="note-item"><span class="note-dot">&rarr;</span>Creatina: 3g ogni giorno &mdash; anche nei giorni di riposo</li><li class="note-item"><span class="note-dot">&rarr;</span>Legumi: quantit&agrave; riferite al peso cotto</li></ul></div>
+  <div class="section-title"><span>&#128167;</span> Idratazione</div>
+  <div class="card"><ul class="note-list"><li class="note-item"><span class="note-dot">&rarr;</span>Minimo 2 litri d'acqua al giorno &mdash; priorit&agrave; assoluta</li><li class="note-item"><span class="note-dot">&rarr;</span>Giorni di corsa: almeno 500ml prima e dopo la sessione</li></ul></div>
+  <div class="section-title"><span>&#9201;&#65039;</span> Timing</div>
+  <div class="card"><ul class="note-list"><li class="note-item"><span class="note-dot">&rarr;</span>Finestra 7:00&ndash;20:00 ottimale per entrambi</li><li class="note-item"><span class="note-dot">&rarr;</span>Giorni di corsa Moreno: possibile 1 frutto extra post-allenamento</li><li class="note-item"><span class="note-dot">&rarr;</span>Venerd&#236;: monitorare quota proteica &mdash; giorno pi&ugrave; a rischio</li><li class="note-item"><span class="note-dot">&rarr;</span>Larry: passeggiata 19:00, 20 min &mdash; conta come aerobica complementare</li></ul></div>
+</div>
+</div>
+
+<div class="footer">F.R.I.D.A.Y. &middot; Moreno Michelon &middot; Marzo 2026</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────
+// UTILITY
+// ─────────────────────────────────────────────────────────────
+function toggleTheme() {
+  var h = document.documentElement;
+  var next = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', next);
+  document.getElementById('theme-btn').textContent = next === 'dark' ? '\u2600\uFE0F Tema Chiaro' : '\uD83C\uDF19 Tema Scuro';
+  try { localStorage.setItem('pianodm_theme', next); } catch(e){}
+}
+function initTheme() {
+  var t = 'light';
+  try { t = localStorage.getItem('pianodm_theme') || 'light'; } catch(e){}
+  document.documentElement.setAttribute('data-theme', t);
+  var b = document.getElementById('theme-btn');
+  if(b) b.textContent = t === 'dark' ? '\u2600\uFE0F Tema Chiaro' : '\uD83C\uDF19 Tema Scuro';
+}
+
+function switchTab(id) {
+  var btns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  btns.forEach(function(b) { b.classList.remove('active'); });
+  panels.forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('tbtn-' + id).classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+// ─────────────────────────────────────────────────────────────
+// ALLENAMENTO
+// ─────────────────────────────────────────────────────────────
+var DAYS = ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+var currentPlan = 'A';
+
+// Donatella: stessa attività mattutina di Moreno (yoga o corsa insieme 6:00-6:30)
+// Pomeriggio: se mattina yoga → kettlebell 14:00-14:30 | se mattina corsa → riposo
+var plans = {
+  A: {
+    moreno:   [{c:'yoga'},{c:'yoga'},{c:'yoga'},{c:'yoga'},{c:'yoga'},{c:'yoga',opt:true},{c:'rest'}],
+    donatella:[{m:'yoga',p:'kb'},{m:'yoga',p:'rest'},{m:'yoga',p:'kb'},{m:'yoga',p:'rest'},{m:'yoga',p:'kb'},{m:'yoga',p:'kb',opt:true},{m:'rest',p:'rest'}]
+  },
+  B: {
+    moreno:   [{c:'yoga'},{c:'run'},{c:'yoga'},{c:'run'},{c:'yoga'},{c:'yoga',opt:true},{c:'rest'}],
+    donatella:[{m:'yoga',p:'kb'},{m:'run',p:'rest'},{m:'yoga',p:'kb'},{m:'run',p:'rest'},{m:'yoga',p:'kb'},{m:'yoga',p:'kb',opt:true},{m:'rest',p:'rest'}]
+  },
+  C: {
+    moreno:   [{c:'run'},{c:'yoga'},{c:'run'},{c:'yoga'},{c:'run'},{c:'yoga',opt:true},{c:'rest'}],
+    donatella:[{m:'run',p:'rest'},{m:'yoga',p:'kb'},{m:'run',p:'rest'},{m:'yoga',p:'kb'},{m:'run',p:'rest'},{m:'yoga',p:'kb',opt:true},{m:'rest',p:'rest'}]
+  }
+};
+
+var icons = {yoga:'\uD83E\uDDD8',run:'\uD83C\uDFC3',rest:'\uD83C\uDF3F',kb:'\uD83C\uDFCB\uFE0F'};
+var labels = {yoga:'Yoga',run:'Corsa',rest:'Riposo',kb:'Kettlebell'};
+
+function renderWeek(p) {
+  var plan = plans[p];
+  var html = '';
+
+  // MORENO — riga mattina
+  var mt=getT('m-time');html += '<div class="week-section"><div class="week-person-label m">\uD83D\uDC68 Moreno &mdash; '+mt+'&ndash;'+addMin(mt,30)+'</div><div class="week-grid">';
+  plan.moreno.forEach(function(d, i) {
+    var lbl = d.opt ? 'Yoga \u2753' : labels[d.c];
+    html += '<div class="day-pill ' + d.c + '"><div class="day-name">' + DAYS[i] + '</div><div class="day-icon">' + icons[d.c] + '</div><div class="day-type">' + lbl + '</div></div>';
+  });
+  html += '</div></div>';
+
+  // DONATELLA — due righe: mattina + pomeriggio
+  html += '<div class="week-section"><div class="week-person-label d">\uD83D\uDC69 Donatella</div>';
+
+  // Mattina (uguale a Moreno)
+  var dam=getT('d-time-am');html += '<div style="font-size:10px;color:var(--text-dim);margin-bottom:4px;padding-left:2px;">Mattina '+dam+'&ndash;'+addMin(dam,30)+' (con Moreno)</div>';
+  html += '<div class="week-grid">';
+  plan.donatella.forEach(function(d, i) {
+    var c = d.m;
+    var lbl = d.opt ? 'Yoga \u2753' : labels[c];
+    if (c === 'rest') lbl = 'Riposo';
+    html += '<div class="day-pill ' + c + '"><div class="day-name">' + DAYS[i] + '</div><div class="day-icon">' + icons[c] + '</div><div class="day-type">' + lbl + '</div></div>';
+  });
+  html += '</div>';
+
+  // Pomeriggio
+  var dpm=getT('d-time-pm');html += '<div style="font-size:10px;color:var(--text-dim);margin:8px 0 4px;padding-left:2px;">Kettlebell '+dpm+'&ndash;'+addMin(dpm,30)+'</div>';
+  html += '<div class="week-grid">';
+  plan.donatella.forEach(function(d, i) {
+    var c = d.p;
+    var lbl, icon;
+    if (c === 'kb') { lbl = d.opt ? 'KB \u2753' : 'Kettlebell'; icon = '\uD83C\uDFCB\uFE0F'; }
+    else { lbl = 'Riposo'; icon = '\uD83C\uDF3F'; }
+    var cls = c === 'kb' ? 'yoga' : 'rest';
+    html += '<div class="day-pill ' + cls + '"><div class="day-name">' + DAYS[i] + '</div><div class="day-icon">' + icon + '</div><div class="day-type">' + lbl + '</div></div>';
+  });
+  html += '</div></div>';
+
+  document.getElementById('week-display').innerHTML = html;
+}
+
+function selectPlan(p) {
+  currentPlan = p;
+  ['A','B','C'].forEach(function(x) {
+    var btn = document.getElementById('plan-' + x);
+    btn.classList.remove('active','yoga','run');
+  });
+  var btn = document.getElementById('plan-' + p);
+  btn.classList.add('active');
+  if (p === 'A') btn.classList.add('yoga');
+  else if (p === 'C') btn.classList.add('run');
+  renderWeek(p);
+}
+
+// ─────────────────────────────────────────────────────────────
+// DIETA
+// ─────────────────────────────────────────────────────────────
+var currentPerson = 'm';
+var currentDay = 0;
+var currentBev = {};
+
+var macros = {
+  m: {kcal:'1.800', prot:'120g+', carb:'~180g', fat:'~55g', ks:'Moreno', ps:'target minimo'},
+  d: {kcal:'1.400', prot:'90\u201390g', carb:'~140g', fat:'~45g', ks:'Donatella', ps:'target minimo'},
+  e: {kcal:'3.200', prot:'210g+', carb:'~320g', fat:'~100g', ks:'totale per 2', ps:'cena gi\u00e0 sommata'}
+};
+
+var bevItems = {
+  std: [['Proteine veg','30g'],['Creatina','3g'],["Latte d'avena",'250ml'],['Banana piccola','1']],
+  alt: [['Proteine veg','30g'],['Creatina','3g'],["Latte d'avena",'250ml'],['Yogurt di soia piccolo','1']],
+  saz: [['Proteine veg','30g'],['Creatina','3g'],["Latte d'avena",'250ml'],['Yogurt di soia piccolo','1'],['Mandorle/semi','10g']],
+  base:[['Proteine veg','30g'],['Creatina','3g'],["Latte d'avena o acqua",'a piacere'],['Frutto piccolo o mandorle/semi','\u2014/10g']]
+};
+var bevLabels = {std:'Standard',alt:'Alternativa',saz:'Saziante',base:'Base'};
+
+var giorni = [
+  { nome:'Luned\u00ec', icon:'\uD83C\uDFC3', fragoleDom:false,
+    moreno:{col:[["Yogurt di soia naturale","250g"],["Proteine veg","25g"],["Fiocchi d'avena","30g"],["Frutti di bosco","100-150g"],["Semi di chia","10g"]], spun:[["Barretta proteica","1"]], cena:[["Tofu","220g"],["Quinoa cotta","150g"],["Broccoli o zucchine","abbondanti"],["Olio evo","10g"]], serale:false, bevDef:'std'},
+    donatella:{col:[["Yogurt di soia naturale","250g"],["Proteine veg","20g"],["Frutti di bosco","100g"],["Semi di chia","10g"]], spun:[["Edamame","100g"]], cena:[["Tofu","180g"],["Quinoa cotta","100g"],["Broccoli o zucchine","abbondanti"],["Olio evo","5g"]], serale:false, bevDef:'base'},
+    cenaC:[["Tofu","400g"],["Quinoa cotta","250g"],["Broccoli o zucchine","abbondanti (x2)"],["Olio evo","15g"]]
+  },
+  { nome:'Marted\u00ec', icon:'\uD83E\uDDD8', fragoleDom:false,
+    moreno:{col:[["Tofu strapazzato","220g"],["Spinaci o zucchine","a piacere"],["Pane integrale","60g"],["Kiwi","1"]], spun:[["Barretta proteica","1"]], cena:[["Ceci cotti","250g"],["Finocchi + pomodori + cetrioli","a piacere"],["Tahina","15g"],["Semi di canapa","15g"],["Pane integrale","40g"]], serale:false, bevDef:'alt'},
+    donatella:{col:[["Tofu strapazzato","180g"],["Spinaci o zucchine","a piacere"],["Pane integrale","40g"],["Kiwi","1"]], spun:[["Yogurt di soia","150-200g"]], cena:[["Ceci cotti","200g"],["Finocchi + pomodori + cetrioli","a piacere"],["Tahina","10g"],["Semi di canapa","10g"]], serale:false, bevDef:'base'},
+    cenaC:[["Ceci cotti","450g"],["Finocchi + pomodori + cetrioli","a piacere (x2)"],["Tahina","25g"],["Semi di canapa","25g"],["Pane integrale","40g (solo M)"]]
+  },
+  { nome:'Mercoled\u00ec', icon:'\uD83C\uDFC3', fragoleDom:false,
+    moreno:{col:[["Avena","45g"],["Latte d'avena","250ml"],["Proteine veg","30g"],["Cannella","q.b."],["Frutti rossi","100-150g"]], spun:[["Barretta proteica","1"]], cena:[["Tempeh","170g"],["Farro cotto","150g"],["Verdure grigliate","a piacere"],["Olio evo","10g"]], serale:false, bevDef:'alt'},
+    donatella:{col:[["Avena","35g"],["Latte d'avena","250ml"],["Proteine veg","30g"],["Cannella","q.b."],["Frutti rossi","100g"]], spun:[["Yogurt di soia","125g"],["Hummus","40g"],["Crudités","a piacere"]], cena:[["Tempeh","130g"],["Farro cotto","100g"],["Verdure grigliate","a piacere"],["Olio evo","5g"]], serale:false, bevDef:'base'},
+    cenaC:[["Tempeh","300g"],["Farro cotto","250g"],["Verdure grigliate","a piacere (x2)"],["Olio evo","15g"]]
+  },
+  { nome:'Gioved\u00ec', icon:'\uD83E\uDDD8', fragoleDom:false,
+    moreno:{col:[["Yogurt di soia","250g"],["Proteine veg","25g"],["Semi di lino macinati","10g"],["Fiocchi d'avena","25g"]], spun:[["Barretta proteica","1"]], cena:[["Tofu affumicato","220g"],["Patate","300g"],["Insalata grande","a piacere"],["Olio evo","10g"]], serale:false, bevDef:'saz'},
+    donatella:{col:[["Yogurt di soia","250g"],["Proteine veg","20g"],["Semi di lino macinati","10g"]], spun:[["Edamame","100g"],["Mela piccola","1"]], cena:[["Tofu affumicato","180g"],["Patate","150g"],["Insalata grande","a piacere"],["Olio evo","5g"]], serale:false, bevDef:'base'},
+    cenaC:[["Tofu affumicato","400g"],["Patate","450g"],["Insalata grande","a piacere (x2)"],["Olio evo","15g"]]
+  },
+  { nome:'Venerd\u00ec', icon:'\uD83C\uDFC3', fragoleDom:false,
+    moreno:{col:[["Tofu strapazzato","220g"],["Pane integrale","60g"],["Pomodori o spinaci","a piacere"],["Arancia","1"]], spun:[["Barretta proteica","1"]], cena:[["Fagioli borlotti o cannellini","280g"],["Cavolfiore o broccoli","a piacere"],["Patate","180-200g"],["Lievito alimentare","10g"],["Olio evo","10g"]], serale:true, seraleNote:'Venerd\u00ec: monitorare quota proteica.', bevDef:'std'},
+    donatella:{col:[["Tofu strapazzato","180g"],["Pane integrale","40g"],["Pomodori o spinaci","a piacere"],["Arancia","1"]], spun:[["Yogurt di soia","150-200g"],["Semi di zucca","10g"]], cena:[["Fagioli borlotti o cannellini","200g"],["Cavolfiore o broccoli","a piacere"],["Patate","120g"],["Lievito alimentare","10g"],["Olio evo","5g"]], serale:true, seraleNote:'Venerd\u00ec: monitorare quota proteica.', bevDef:'base'},
+    cenaC:[["Fagioli borlotti o cannellini","480g"],["Cavolfiore o broccoli","a piacere (x2)"],["Patate","300-320g"],["Lievito alimentare","20g"],["Olio evo","15g"]]
+  },
+  { nome:'Sabato', icon:'\uD83E\uDDD8', fragoleDom:false,
+    moreno:{col:[["Yogurt di soia","250g"],["Proteine veg","25g"],["Cacao amaro","5g"],["Mezza banana","1/2"],["Semi di chia","10g"],["Fiocchi d'avena","30g"]], spun:[["Barretta proteica","1"]], cena:[["Tempeh","170g"],["Riso integrale cotto","150g"],["Verdure saltate","a piacere"],["Olio evo","10g"]], serale:false, bevDef:'saz'},
+    donatella:{col:[["Yogurt di soia","250g"],["Proteine veg","20g"],["Cacao amaro","5g"],["Mezza banana","1/2"],["Semi di chia","10g"]], spun:[["Edamame","100g"]], cena:[["Tempeh","130g"],["Riso integrale cotto","100g"],["Verdure saltate","a piacere"],["Olio evo","5g"]], serale:false, bevDef:'base'},
+    cenaC:[["Tempeh","300g"],["Riso integrale cotto","250g"],["Verdure saltate","a piacere (x2)"],["Olio evo","15g"]]
+  },
+  { nome:'Domenica', icon:'\uD83C\uDF3F', fragoleDom:true,
+    moreno:{col:[["Avena","45g"],["Latte d'avena","250ml"],["Proteine veg","30g"],["Cannella","q.b."],["Frutti di bosco (\u26a0\ufe0f no fragole)","100-150g"]], spun:[["Barretta proteica","1"]], cena:[["Ceci","180g"],["Tofu","180g"],["Insalata grande o verdure al vapore","a piacere"],["Pane integrale","50g"],["Olio evo","10g"]], serale:false, bevDef:'alt'},
+    donatella:{col:[["Avena","35g"],["Latte d'avena","250ml"],["Proteine veg","30g"],["Cannella","q.b."],["Fragole o frutti rossi","a piacere"]], spun:[["Yogurt di soia","150-200g"],["Mandorle","10g"]], cena:[["Ceci","160g"],["Tofu","130g"],["Insalata grande o verdure al vapore","a piacere"],["Pane integrale","30g"],["Olio evo","5g"]], serale:false, bevDef:'base'},
+    cenaC:[["Ceci","340g"],["Tofu","310g"],["Insalata grande o verdure al vapore","a piacere (x2)"],["Pane integrale","80g"],["Olio evo","15g"]]
+  }
+];
+
+function selectPerson(p) {
+  currentPerson = p;
+  ['m','d','e'].forEach(function(x) {
+    document.getElementById('person-' + x).classList.remove('active-m','active-d','active-e');
+  });
+  document.getElementById('person-' + p).classList.add('active-' + p);
+  updateAllergia();
+  renderDay(currentDay);
+}
+
+function switchDay(idx) {
+  currentDay = idx;
+  for (var i = 0; i < 7; i++) {
+    document.getElementById('day-' + i).classList.remove('active');
+  }
+  document.getElementById('day-' + idx).classList.add('active');
+  updateAllergia();
+  renderDay(idx);
+}
+
+function updateAllergia() {
+  var g = giorni[currentDay];
+  var html = '';
+  if (currentPerson === 'm' || currentPerson === 'e') {
+    html += '<div class="allergia">\u26a0\ufe0f <div><strong>Allergia fragole (Moreno):</strong> sostituire sempre con frutti di bosco o frutti rossi.</div></div>';
+  }
+  if (currentPerson === 'e' && g.fragoleDom) {
+    html += '<div class="alert-gold">\uD83C\uDF53 <div><strong>Domenica &mdash; attenzione:</strong> colazione Donatella contiene fragole. Non assaggiare durante la preparazione.</div></div>';
+  }
+  document.getElementById('allergia-banner').innerHTML = html;
+}
+
+function mealCard(cls, icon, label, kcal, items, _p, _d, _m) {
+  var p=_p||currentPerson,d=(_d!==undefined)?_d:currentDay,m=_m||cls;
+  var rows=items.map(function(it,i){return makeItem(p,d,m,i,it[0],it[1]);}).join('');
+  return '<div class="meal-card"><div class="meal-header '+cls+'"><span class="meal-emoji">'+icon+'</span><span class="meal-title">'+label+'</span><span class="meal-kcal">'+kcal+'</span></div><div class="meal-items">'+rows+'</div></div>';
+}
+
+function mergeMeal(mItems, dItems) {
+  var result = [];
+  var seen = {};
+  var dMap = {};
+  dItems.forEach(function(it) { dMap[it[0]] = it[1]; });
+  mItems.forEach(function(it) {
+    seen[it[0]] = true;
+    result.push([it[0], it[1], dMap[it[0]] || '\u2014']);
+  });
+  dItems.forEach(function(it) {
+    if (!seen[it[0]]) result.push([it[0], '\u2014', it[1]]);
+  });
+  return result;
+}
+
+function mealCardSplit(cls, icon, label, mItems, dItems) {
+  var merged = mergeMeal(mItems, dItems);
+  var rows = merged.map(function(it) {
+    return '<div class="meal-item-split"><span class="item-name">' + it[0] + '</span><span class="qty-m">' + it[1] + '</span><span class="qty-d">' + it[2] + '</span></div>';
+  }).join('');
+  return '<div class="meal-card"><div class="meal-header ' + cls + '"><span class="meal-emoji">' + icon + '</span><span class="meal-title">' + label + '</span></div><div class="split-header"><span class="split-tag m">\uD83D\uDC68 M</span><span style="flex:1"></span><span class="split-tag d">D \uD83D\uDC69</span></div><div class="meal-items">' + rows + '</div></div>';
+}
+
+function bevHtml(dayIdx, person, variant) {
+  currentBev[dayIdx + person] = variant;
+  var items = bevItems[variant];
+  var keys = person === 'd' ? ['base','saz'] : ['std','alt','saz'];
+  var btns = keys.map(function(v) {
+    var cls = currentBev[dayIdx + person] === v ? ' active' : '';
+    return '<button class="bev-btn' + cls + '" onclick="switchBev(' + dayIdx + ',\'' + person + '\',\'' + v + '\')">' + bevLabels[v] + '</button>';
+  }).join('');
+  var rows = items.map(function(it) {
+    return '<div class="meal-item"><span class="item-name">' + it[0] + '</span><span class="item-qty">' + it[1] + '</span></div>';
+  }).join('');
+  return '<div class="meal-card"><div class="meal-header pran"><span class="meal-emoji">\uD83E\uDD64</span><span class="meal-title">Pranzo \u2014 Beverone</span><span class="meal-kcal">~380 kcal</span></div><div class="bev-selector">' + btns + '</div><div class="meal-items">' + rows + '</div></div>';
+}
+
+function switchBev(dayIdx, person, variant) {
+  var wrap = document.getElementById('bev-' + dayIdx + '-' + person);
+  if (wrap) wrap.innerHTML = bevHtml(dayIdx, person, variant);
+}
+
+function seraleCard(note, soglia) {
+  return '<div class="meal-card" style="border-color:#eab30833;"><div class="meal-header sera"><span class="meal-emoji">\uD83C\uDF19</span><span class="meal-title">Shake Serale</span><span class="meal-kcal">solo se necessario</span></div><div class="shake-note"><strong>Solo se:</strong> quota proteica sotto ' + soglia + ' \u00b7 cena debole \u00b7 giornata ingestibile \u00b7 spuntino saltato<br>' + (note||'') + '</div><div class="meal-items"><div class="meal-item"><span class="item-name">Chiudere quota</span><span class="item-qty" style="color:var(--gold);">15\u201320g</span></div><div class="meal-item"><span class="item-name">Rimasto chiaramente basso</span><span class="item-qty" style="color:var(--gold);">20\u201325g</span></div></div></div>';
+}
+
+function renderDay(idx) {
+  var g = giorni[idx];
+  var p = currentPerson;
+  if (!currentBev[idx+'m']) currentBev[idx+'m'] = g.moreno.bevDef || 'std';
+  if (!currentBev[idx+'d']) currentBev[idx+'d'] = g.donatella.bevDef || 'base';
+
+  var sub = p==='e' ? 'Cena sommata per cucina comune' : p==='m' ? 'Piano Moreno' : 'Piano Donatella';
+  var html = '<div class="meal-day-header"><span style="font-size:22px;">' + g.icon + '</span><div><div class="meal-day-title">' + g.nome + '</div><div class="meal-day-sub">' + sub + '</div></div></div>';
+
+  if (p === 'm') {
+    var d = g.moreno;
+    html += '<div class="meal-cols">' + mealCard('col','\u2600\ufe0f','Colazione','~480 kcal',d.col,'m',idx,'col') + '<div id="bev-' + idx + '-m">' + bevHtml(idx,'m',currentBev[idx+'m']) + '</div></div>';
+    html += '<div class="meal-cols">' + mealCard('spun','\uD83C\uDF4E','Spuntino','~150 kcal',d.spun,'m',idx,'spun') + mealCard('cena','\uD83C\uDF7D\uFE0F','Cena','~620 kcal',d.cena,'m',idx,'cena') + '</div>';
+    if (d.serale) html += '<div class="meal-full">' + seraleCard(d.seraleNote,'95g') + '</div>';
+  } else if (p === 'd') {
+    var d = g.donatella;
+    html += '<div class="meal-cols">' + mealCard('col','\u2600\ufe0f','Colazione','~360 kcal',d.col,'d',idx,'col') + '<div id="bev-' + idx + '-d">' + bevHtml(idx,'d',currentBev[idx+'d']) + '</div></div>';
+    html += '<div class="meal-cols">' + mealCard('spun','\uD83C\uDF4E','Spuntino','~110 kcal',d.spun,'d',idx,'spun') + mealCard('cena','\uD83C\uDF7D\uFE0F','Cena','~480 kcal',d.cena,'d',idx,'cena') + '</div>';
+    if (d.serale) html += '<div class="meal-full">' + seraleCard(d.seraleNote,'90g') + '</div>';
+  } else {
+    html += '<div class="meal-cols">' + mealCardSplit('col','\u2600\ufe0f','Colazione',g.moreno.col,g.donatella.col);
+    html += '<div style="display:grid;gap:10px;"><div id="bev-' + idx + '-m">' + bevHtml(idx,'m',currentBev[idx+'m']) + '</div><div id="bev-' + idx + '-d">' + bevHtml(idx,'d',currentBev[idx+'d']) + '</div></div></div>';
+    html += '<div class="meal-cols">' + mealCardSplit('spun','\uD83C\uDF4E','Spuntino',g.moreno.spun,g.donatella.spun) + mealCard('cenae','\uD83C\uDF73','Cena \u2014 per cucina comune','per 2',g.cenaC,'e',idx,'cenac') + '</div>';
+    if (g.moreno.serale || g.donatella.serale) html += '<div class="meal-full">' + seraleCard('Monitorare quota proteica entrambi.','95g/90g') + '</div>';
+  }
+
+  document.getElementById('diet-content').innerHTML = html;
+  if(EM) setTimeout(attachEdit, 30);
+
+  var mm=calcMacros('m'), dm=calcMacros('d');
+  var kcalV,protV,carbV,fatV,ksV;
+  if(p==='m'){kcalV=mm.kcal;protV=mm.prot+'g';carbV=mm.carb+'g';fatV=mm.fat+'g';ksV=objLabel[profiles.m.obj];}
+  else if(p==='d'){kcalV=dm.kcal;protV=dm.prot+'g';carbV=dm.carb+'g';fatV=dm.fat+'g';ksV=objLabel[profiles.d.obj];}
+  else{kcalV=mm.kcal+dm.kcal;protV=(mm.prot+dm.prot)+'g';carbV=(mm.carb+dm.carb)+'g';fatV=(mm.fat+dm.fat)+'g';ksV='Totale per 2';}
+  document.getElementById('macro-display').innerHTML = '<div class="card" style="margin-top:14px;"><div class="card-title">Valori Nutrizionali' + (p==='e'?' &mdash; Totale per 2':'') + '</div><div class="macro-grid"><div class="macro-box kcal"><div class="macro-label">Calorie</div><div class="macro-val">' + kcalV + '</div><div class="macro-sub">' + ksV + '</div></div><div class="macro-box prot"><div class="macro-label">Proteine</div><div class="macro-val">' + protV + '</div><div class="macro-sub">target giornaliero</div></div><div class="macro-box carb"><div class="macro-label">Carboidrati</div><div class="macro-val">' + carbV + '</div><div class="macro-sub">prevalentemente complessi</div></div><div class="macro-box fat"><div class="macro-label">Grassi</div><div class="macro-val">' + fatV + '</div><div class="macro-sub">prevalentemente insaturi</div></div></div></div>';
+}
+
+// ─────────────────────────────────────────────────────────────
+// KETTLEBELL
+// ─────────────────────────────────────────────────────────────
+var currentKbDay = 'A';
+var kbChecks = {};
+
+var warmup = [
+  {name:'Marcia sul posto', sets:'1 min'},
+  {name:'Rotazione spalle', sets:'20 sec avanti + 20 sec indietro'},
+  {name:'Hip hinge senza peso', sets:'10 rip'},
+  {name:'Squat a corpo libero', sets:'10 rip'},
+  {name:'5 respiri profondi', sets:''}
+];
+
+var kbDays = {
+  A: { label:'Glutei + Schiena + Braccia', exercises:[
+    {name:'Goblet squat', sets:'3x10', desc:"KB al petto, piedi un po' larghi, scendi controllata, risali spingendo coi piedi.", senti:'gambe / glutei', evita:'schiena curva \u00b7 ginocchia che cedono verso l\'interno'},
+    {name:'Bent-over row', sets:'3x10/lato', desc:'Busto inclinato, schiena dritta, tira il KB verso il fianco, scendi piano.', senti:'schiena alta / braccio', evita:'strappi \u00b7 spalla verso l\'orecchio'},
+    {name:'Overhead press', sets:'3x8/lato', desc:'KB alla spalla, spingi sopra la testa, scendi lenta, addome attivo.', senti:'spalla / braccio', evita:'schiena inarcata'},
+    {name:'Glute bridge', sets:'3x12\u201315', desc:'Sdraiata, piedi vicino ai glutei, solleva il bacino, stringi in alto.', senti:'glutei', evita:'spingere con la schiena'},
+    {name:'Farmer carry', sets:'3x30\u201340 sec', desc:'1 KB per mano, cammina lenta, postura alta, spalle basse.', senti:'core / presa / spalle', evita:'ondeggiare'}
+  ]},
+  B: { label:'Catena Posteriore + Core', exercises:[
+    {name:'Deadlift', sets:'3x10', desc:'KB davanti ai piedi, sedere indietro, schiena neutra, risali stringendo i glutei.', senti:'glutei / posteriori coscia', evita:'schiena curva \u00b7 tirare con le braccia'},
+    {name:'Kettlebell swing', sets:'3x12', desc:'KB tra le gambe, spinta d\'anca, il peso sale per inerzia.', senti:'glutei / anche / addome', evita:'alzarlo con le braccia \u00b7 fare uno squat', nota:'Se non ti viene bene: fai deadlift dinamico'},
+    {name:'Overhead press', sets:'3x8/lato', desc:'KB alla spalla, spingi in alto, addome attivo.', senti:'spalla / braccio', evita:'schiena inarcata'},
+    {name:'Bent-over row', sets:'3x10/lato', desc:'Busto inclinato, tira verso il fianco, scendi piano.', senti:'schiena alta / braccio', evita:''},
+    {name:'Plank', sets:'3x20\u201330 sec', desc:'Corpo in linea, addome attivo, respira.', senti:'core / spalle', evita:'pancia che crolla \u00b7 sedere alto', nota:'Facilitato: ginocchia a terra'}
+  ]},
+  C: { label:'Corpo Intero', exercises:[
+    {name:'Goblet squat', sets:'3x10', desc:'KB al petto, scendi controllata, risali spingendo coi piedi.', senti:'gambe / glutei', evita:''},
+    {name:'Deadlift', sets:'3x10', desc:'Sedere indietro, schiena neutra, risali stringendo i glutei.', senti:'glutei / posteriori coscia', evita:''},
+    {name:'Kettlebell swing', sets:'3x12', desc:'Spinta d\'anca, braccia rilassate, peso sale da solo.', senti:'glutei / addome', evita:''},
+    {name:'Bent-over row', sets:'3x10/lato', desc:'Tira verso il fianco, schiena dritta.', senti:'schiena alta / braccio', evita:''},
+    {name:'Overhead press', sets:'3x8/lato', desc:'Spingi sopra la testa, addome attivo.', senti:'spalla / braccio', evita:''},
+    {name:'Farmer carry', sets:'3x30\u201340 sec', desc:'1 KB per mano, cammina lenta, postura alta.', senti:'core / presa / spalle', evita:''}
+  ]}
+};
+
+function toggleCheck(id) {
+  kbChecks[id] = !kbChecks[id];
+  var el = document.getElementById('kbe-' + id);
+  if (el) el.classList.toggle('done', kbChecks[id]);
+}
+
+function resetChecks() {
+  kbChecks = {};
+  renderKbDay(currentKbDay);
+}
+
+function selectKbDay(d) {
+  currentKbDay = d;
+  ['A','B','C'].forEach(function(x) {
+    document.getElementById('kb-' + x).classList.remove('active');
+  });
+  document.getElementById('kb-' + d).classList.add('active');
+  renderKbDay(d);
+}
+
+function renderKbDay(d) {
+  var day = kbDays[d];
+  var html = '';
+  // Riscaldamento
+  html += '<div class="kb-section-title" style="margin-bottom:10px;">\uD83D\uDD25 Riscaldamento</div>';
+  warmup.forEach(function(ex, i) {
+    var id = 'w' + d + i;
+    var done = kbChecks[id] ? ' done' : '';
+    html += '<div class="kb-exercise' + done + '" id="kbe-' + id + '" onclick="toggleCheck(\'' + id + '\')">';
+    html += '<div class="kb-ex-header"><div class="kb-checkbox"><span class="kb-check-icon">&#10003;</span></div>';
+    html += '<div class="kb-ex-name">' + ex.name + '</div>';
+    if (ex.sets) html += '<div class="kb-ex-sets">' + ex.sets + '</div>';
+    html += '</div></div>';
+  });
+  // Allenamento
+  html += '<div class="kb-section-title" style="margin-top:16px;margin-bottom:10px;">\uD83D\uDCAA Allenamento \u2014 ' + day.label + '</div>';
+  day.exercises.forEach(function(ex, i) {
+    var id = 'e' + d + i;
+    var done = kbChecks[id] ? ' done' : '';
+    html += '<div class="kb-exercise' + done + '" id="kbe-' + id + '">';
+    html += '<div class="kb-ex-header" onclick="toggleCheck(\'' + id + '\')">';
+    html += '<div class="kb-checkbox"><span class="kb-check-icon">&#10003;</span></div>';
+    html += '<div class="kb-ex-name">' + ex.name + '</div>';
+    html += '<div class="kb-ex-sets">' + ex.sets + '</div>';
+    html += '</div>';
+    html += '<div class="kb-ex-body"><div class="kb-ex-desc">' + ex.desc + '</div><div class="kb-tags">';
+    if (ex.senti) html += '<span class="kb-tag senti">Senti: ' + ex.senti + '</span>';
+    if (ex.evita) html += '<span class="kb-tag evita">Evita: ' + ex.evita + '</span>';
+    if (ex.nota)  html += '<span class="kb-tag nota">Nota: ' + ex.nota + '</span>';
+    html += '</div></div></div>';
+  });
+  document.getElementById('kb-content').innerHTML = html;
+}
+
+
+
+// ── EDITING + LOCALSTORAGE ─────────────────────────────────
+var EM=false, SK='pianodm_edits_v2';
+function loadE(){try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch(e){return{};}}
+function saveE(e){try{localStorage.setItem(SK,JSON.stringify(e));}catch(e){}}
+function getV(k,def){var e=loadE();return e[k]!==undefined?e[k]:def;}
+function setV(k,v){var e=loadE();e[k]=v;saveE(e);}
+function eKey(p,d,m,i,f){return p+'|'+d+'|'+m+'|'+i+'|'+f;}
+
+function toggleEM(){
+  EM=!EM;
+  var btn=document.getElementById('btn-em');
+  var hint=document.getElementById('em-hint');
+  if(btn){btn.textContent=EM?'\u2713 Modifica ON':'\u270f\ufe0f Modifica';btn.classList.toggle('on',EM);}
+  if(hint)hint.classList.toggle('on',EM);
+  renderDay(currentDay);
+}
+
+function resetDayEdit(){
+  if(!confirm('Ripristinare gli alimenti di questo giorno ai valori originali?'))return;
+  var e=loadE(),pre=currentPerson+'|'+currentDay+'|';
+  Object.keys(e).forEach(function(k){if(k.indexOf(pre)===0)delete e[k];});
+  saveE(e);renderDay(currentDay);
+}
+
+function resetAllEdit(){
+  if(!confirm('Ripristinare TUTTI gli alimenti ai valori originali?'))return;
+  localStorage.removeItem(SK);renderDay(currentDay);
+}
+
+function makeItem(p,d,m,i,name,qty){
+  var n=getV(eKey(p,d,m,i,'n'),name);
+  var q=getV(eKey(p,d,m,i,'q'),qty);
+  if(!EM){
+    return '<div class="meal-item"><span class="item-name">'+n+'</span><span class="item-qty">'+q+'</span></div>';
+  }
+  var nd=n.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+  var qd=q.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+  return '<div class="meal-item">'+
+    '<span class="item-name" style="flex:1"><span class="editable" data-p="'+p+'" data-d="'+d+'" data-m="'+m+'" data-i="'+i+'" data-v="'+nd+'" title="Modifica nome">'+n+'</span></span>'+
+    '<span class="item-qty"><span class="editable-qty" data-p="'+p+'" data-d="'+d+'" data-m="'+m+'" data-i="'+i+'" data-v="'+qd+'" title="Modifica quantit\u00e0">'+q+'</span></span>'+
+  '</div>';
+}
+
+function attachEdit(){
+  function startEdit(el,field){
+    var p=el.dataset.p,d=parseInt(el.dataset.d),m=el.dataset.m,i=parseInt(el.dataset.i),cur=el.dataset.v;
+    var inp=document.createElement('input');
+    inp.className=field==='n'?'edit-input':'edit-input-qty';
+    inp.value=cur;
+    el.parentNode.replaceChild(inp,el);
+    inp.focus();inp.select();
+    var done=function(){
+      var v=inp.value.trim()||cur;
+      setV(eKey(p,d,m,i,field),v);
+      renderDay(currentDay);
+      if(EM)setTimeout(attachEdit,30);
+    };
+    inp.onblur=done;
+    inp.onkeydown=function(e){
+      if(e.key==='Enter'){e.preventDefault();inp.blur();}
+      if(e.key==='Escape'){inp.value=cur;inp.blur();}
+    };
+  }
+  document.querySelectorAll('.editable').forEach(function(el){el.onclick=function(){startEdit(el,'n');};});
+  document.querySelectorAll('.editable-qty').forEach(function(el){el.onclick=function(){startEdit(el,'q');};});
+}
+
+// ── PROFILI ────────────────────────────────────────────────────
+var profiles = {
+  m: {kcal:1800, base:1800, obj:'cut', kb:false},
+  d: {kcal:1400, base:1400, obj:'cut', kb:true}
+};
+var objLabel = {cut:'Dimagrimento', mant:'Mantenimento', bulk:'Massa'};
+var objMacros = {
+  cut:  {p:0.30, c:0.40, f:0.30},
+  mant: {p:0.25, c:0.45, f:0.30},
+  bulk: {p:0.25, c:0.50, f:0.25}
+};
+
+function calcMacros(person) {
+  var pr = profiles[person];
+  var m = objMacros[pr.obj];
+  return {
+    kcal: pr.kcal,
+    prot: Math.round(pr.kcal * m.p / 4),
+    carb: Math.round(pr.kcal * m.c / 4),
+    fat:  Math.round(pr.kcal * m.f / 9),
+    ratio: pr.kcal / pr.base
+  };
+}
+
+function setObj(person, obj) {
+  profiles[person].obj = obj;
+  ['cut','mant','bulk'].forEach(function(o) {
+    var b = document.getElementById(person+'-obj-'+o);
+    if(b) { b.classList.remove('active'); }
+  });
+  var ab = document.getElementById(person+'-obj-'+obj);
+  if(ab) ab.classList.add('active');
+  updateProfile();
+}
+
+function addMin(t, m) {
+  var p = t.split(':'), d = new Date(2000,0,1,+p[0],+p[1]);
+  d.setMinutes(d.getMinutes()+m);
+  return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+}
+
+function getT(id) { var e=document.getElementById(id); return e?e.value:'06:00'; }
+
+function updateTimes() {
+  var pairs = [['m-time','m-time-end',30],['d-time-am','d-time-am-end',30],['d-time-pm','d-time-pm-end',30]];
+  pairs.forEach(function(p) {
+    var el=document.getElementById(p[1]);
+    if(el) el.textContent = addMin(getT(p[0]), p[2]);
+  });
+  renderWeek(currentPlan);
+  updateSummary();
+}
+
+function updateProfile() {
+  var mk=document.getElementById('m-kcal'), dk=document.getElementById('d-kcal');
+  var mkb=document.getElementById('m-kb'), dkb=document.getElementById('d-kb');
+  if(mk) profiles.m.kcal = parseInt(mk.value)||1800;
+  if(dk) profiles.d.kcal = parseInt(dk.value)||1400;
+  if(mkb) profiles.m.kb = mkb.checked;
+  if(dkb) profiles.d.kb = dkb.checked;
+  updateSummary();
+  renderDay(currentDay);
+  renderWeek(currentPlan);
+}
+
+function updateSummary() {
+  var mm=calcMacros('m'), dm=calcMacros('d');
+  var mkb=profiles.m.kb, dkb=profiles.d.kb;
+  var el=document.getElementById('cfg-summary');
+  if(el) el.innerHTML =
+    '&#128104; ' + mm.kcal + ' kcal &bull; prot ' + mm.prot + 'g &bull; carb ' + mm.carb + 'g &bull; grassi ' + mm.fat + 'g &bull; ' + objLabel[profiles.m.obj] + (mkb?' &bull; KB &#9989;':' &bull; KB &#10060;') + '<br>' +
+    '&#128105; ' + dm.kcal + ' kcal &bull; prot ' + dm.prot + 'g &bull; carb ' + dm.carb + 'g &bull; grassi ' + dm.fat + 'g &bull; ' + objLabel[profiles.d.obj] + (dkb?' &bull; KB &#9989;':' &bull; KB &#10060;');
+}
+
+// ─────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────
+initTheme();
+renderWeek('A');
+updateAllergia();
+renderDay(0);
+renderKbDay('A');
+updateSummary();
+updateTimes();
+</script>
+</body>
+</html>
